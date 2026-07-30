@@ -1,0 +1,37 @@
+class Solution {
+    int[] dx = {-1,0,1,0};
+    int[] dy = {0,1,0,-1};
+    int r,c;
+
+    void dfs(int i,int j,int org_color,int color,int[][] image){
+        if(i<0 || j<0 || i>=r || j>=c || image[i][j] != org_color){
+            return;
+        }
+
+        image[i][j] = color;
+
+        for(int k=0;k<4;k++){
+            int ii = i + dx[k];
+            int jj = j + dy[k];
+
+            dfs(ii,jj,org_color,color,image);
+        }
+    }
+
+
+
+
+
+    public int[][] floodFill(int[][] image, int sr, int sc, int color) {
+        r = image.length;
+        c = image[0].length;
+
+        int org_color = image[sr][sc];
+
+        if(org_color== color ) return image;
+
+        dfs(sr,sc,org_color,color,image);
+
+        return image;
+    }
+}
